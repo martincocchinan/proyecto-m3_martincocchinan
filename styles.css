@@ -199,7 +199,7 @@ main {
 
 /* Home */
 .home {
-    background: url("assets/deep-space.png") 65% center / cover no-repeat;
+    background: url("/assets/deep-space.png") 65% center / cover no-repeat;
 }
 
 .hero {
