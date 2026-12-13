@@ -205,7 +205,7 @@ main:not(:has(.view:target)) #inicio {
 
 /* Home */
 .home {
-    background: url("assets/Deep-space.png") 65% center / cover no-repeat;
+    background: url("assets/deep-space.png") 65% center / cover no-repeat;
 }
 
 .hero {
