@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Condensed:ital,wght@0,700;1,700&display=swap");
 
 /*
-  Ten Forward, mobile-first. Three views: #inicio, #chat, #acerca.
+  Ten Forward, mobile-first. Views: /, /chat, /about and 404.
     Base            mobile   (< 768px)
     min-width 48rem tablet   (768px - 1023px)
     min-width 64rem desktop  (>= 1024px)
@@ -166,22 +166,22 @@ button {
     height: 2px;
 }
 
-body:not(:has(.view:target)) .nav nav a[href="#inicio"],
-body:has(#inicio:target) .nav nav a[href="#inicio"],
-body:has(#chat:target) .nav nav a[href="#chat"],
-body:has(#acerca:target) .nav nav a[href="#acerca"] {
+.nav nav a.active {
     color: var(--text);
     font-weight: 600;
 }
 
-body:not(:has(.view:target)) .nav nav a[href="#inicio"]::after,
-body:has(#inicio:target) .nav nav a[href="#inicio"]::after,
-body:has(#chat:target) .nav nav a[href="#chat"]::after,
-body:has(#acerca:target) .nav nav a[href="#acerca"]::after {
+.nav nav a.active::after {
     background: var(--gold);
 }
 
 /* Views */
+#app {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
 main {
     flex: 1;
     display: flex;
@@ -189,18 +189,12 @@ main {
 }
 
 .view {
-    display: none;
+    display: grid;
     flex: 1;
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
     gap: 24px;
     padding: 32px var(--inset);
-    scroll-margin-top: 130px;
-}
-
-.view:target,
-main:not(:has(.view:target)) #inicio {
-    display: grid;
 }
 
 /* Home */
@@ -476,6 +470,39 @@ main:not(:has(.view:target)) #inicio {
     font-size: 10px;
 }
 
+/* Chat error */
+.message--error .bubble {
+    border: 1px solid #d9867f;
+    color: #f0b5b0;
+}
+
+/* 404 and render error */
+.not-found,
+.error {
+    justify-items: center;
+    align-content: center;
+    gap: 16px;
+    text-align: center;
+}
+
+.error {
+    flex: 1;
+    display: grid;
+    padding: 32px var(--inset);
+}
+
+.error pre {
+    max-width: 100%;
+    overflow-x: auto;
+    color: var(--muted);
+}
+
+.not-found a,
+.error a {
+    color: var(--gold);
+    text-decoration: underline;
+}
+
 /* About */
 .about {
     gap: 32px;
@@ -615,7 +642,6 @@ main:not(:has(.view:target)) #inicio {
     .view {
         gap: 24px;
         padding-block: 48px;
-        scroll-margin-top: 84px;
     }
 
     .home {
