@@ -9,7 +9,7 @@ export function renderHome() {
         <section class="view home">
             <div class="hero">
                 <p class="kicker">UN NUEVO TIPO DE ENCUENTRO</p>
-                <h1 class="logo">STAR TREK</h1>
+                <img class="logo" src="/assets/logo.png" alt="Logo">
                 <p class="logo-sub">LA NUEVA GENERACIÓN</p>
                 <h2>Conversa más allá<br>de las estrellas.</h2>
                 <p class="lead">Entra en el despacho del capitán y explora nuevas ideas con un chatbot inspirado en
