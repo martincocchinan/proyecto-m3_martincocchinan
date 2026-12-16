@@ -13,7 +13,7 @@ router.post("/chat", async (req, res) => {
     }
 
     try {
-        groq ??= new Groq(); // lee GROQ_API_KEY del archivo .env
+        groq ??= new Groq();
         const completion = await groq.chat.completions.create(payload);
         const reply = completion.choices[0]?.message?.content?.trim();
 
@@ -23,7 +23,6 @@ router.post("/chat", async (req, res) => {
 
         res.json({ reply });
     } catch (error) {
-        // El detalle queda en la terminal, no se envía al navegador
         console.error("Groq error:", error.status, error.message);
         res.status(502).json({ error: "No se pudo contactar al modelo." });
     }

@@ -1,6 +1,6 @@
 const MODEL = "openai/gpt-oss-20b";
-const MAX_HISTORY = 2; // messages (user + assistant), not turns
-const MAX_CHARS = 1000; // per message
+const MAX_HISTORY = 2; 
+const MAX_CHARS = 1000;
 
 const SYSTEM_PROMPT = `
 You are Captain Jean-Luc Picard of the USS Enterprise-D, from Star Trek: The Next Generation.
@@ -40,12 +40,12 @@ export function buildChatPayload(messages) {
         model: MODEL,
         messages: [{ role: "system", content: SYSTEM_PROMPT }, ...history],
         temperature: 0.6,
-        max_completion_tokens: 1024, // includes the model's reasoning
+        max_completion_tokens: 1024,
         reasoning_effort: "low",
     };
 }
 
-// Accept only user and assistant messages with text
+
 function isValid(message) {
     return (
         ["user", "assistant"].includes(message?.role) &&

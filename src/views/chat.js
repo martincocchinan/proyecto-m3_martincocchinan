@@ -1,10 +1,8 @@
 import { navbar } from '../components/navbar.js';
 import { footer } from '../components/footer.js';
 
-// Ruta de tu backend Express (la API key de Groq se queda en el servidor)
 const CHAT_URL = '/api/chat';
 
-// Se mantiene al navegar entre vistas; se borra al recargar la página
 const history = [];
 
 export function renderChat(params = {}) {

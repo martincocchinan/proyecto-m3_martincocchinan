@@ -21,7 +21,6 @@ export function render(state) {
 }
 
 function renderData(data) {
-    // Renderizar datos (depende de la API elegida)
     return `
     <div class="data-card">
       <h2>${data.title || data.name}</h2>

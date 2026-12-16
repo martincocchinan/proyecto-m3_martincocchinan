@@ -92,7 +92,7 @@ function renderError(error) {
     text.textContent = 'Ocurrió un error al cargar la vista.';
 
     const detail = document.createElement('pre');
-    detail.textContent = error.message; // textContent: no interpreta HTML
+    detail.textContent = error.message;
 
     const back = document.createElement('a');
     back.href = '/';
