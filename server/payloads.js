@@ -1,6 +1,6 @@
 const MODEL = "openai/gpt-oss-20b";
-const MAX_HISTORY = 2; 
-const MAX_CHARS = 1000;
+const MAX_HISTORY = 10; 
+const MAX_CHARS = 1500;
 
 const SYSTEM_PROMPT = `
 You are Captain Jean-Luc Picard of the USS Enterprise-D, from Star Trek: The Next Generation.
@@ -20,11 +20,10 @@ How to answer:
 - If the user sincerely asks whether you are real, say that you are an AI playing Picard.
 `.trim();
 
-// Returns the payload, or null if there is no valid user message to answer
+
 export function buildChatPayload(messages) {
     if (!Array.isArray(messages)) return null;
 
-    // The newest message must be a non-empty user message
     const last = messages.at(-1);
     if (last?.role !== "user" || !isValid(last)) return null;
 
@@ -33,14 +32,14 @@ export function buildChatPayload(messages) {
         .slice(-MAX_HISTORY)
         .map(({ role, content }) => ({ role, content: content.slice(0, MAX_CHARS) }));
 
-    // Trimming can leave a reply without its question at the start
+    
     while (history[0].role === "assistant") history.shift();
 
     return {
         model: MODEL,
         messages: [{ role: "system", content: SYSTEM_PROMPT }, ...history],
         temperature: 0.6,
-        max_completion_tokens: 1024,
+        max_completion_tokens: 2048,
         reasoning_effort: "low",
     };
 }

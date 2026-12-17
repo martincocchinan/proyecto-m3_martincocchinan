@@ -59,10 +59,10 @@ export function renderChat(params = {}) {
 
   history.forEach(({ role, content }) => addMessage(role, content));
 
-  // Cleanup: cancela la petición pendiente al salir de la vista
+
   const cleanup = setupChatHandlers();
 
-  // El router sube al inicio después de renderizar; esto vuelve a mostrar el final del chat
+
   if (history.length) {
     requestAnimationFrame(() => {
       document.querySelector('#composer')?.scrollIntoView({ block: 'nearest' });
@@ -147,12 +147,12 @@ function setupChatHandlers() {
         throw new Error(data.error || `Error ${response.status}: respuesta no válida.`);
       }
 
-      // Solo se guardan los mensajes que recibieron respuesta
+    
       history.push(userMessage, { role: 'assistant', content: data.reply });
       pending.querySelector('.bubble').textContent = data.reply;
       pending.scrollIntoView({ block: 'nearest' });
     } catch (error) {
-      // Si saliste de la vista o borraste el chat, no hay nada que mostrar
+   
       if (signal.aborted) return;
 
       console.error('Chat error:', error);
