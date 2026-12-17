@@ -2,10 +2,9 @@ import { Router } from "express";
 import Groq from "groq-sdk";
 import { buildChatPayload } from "./payloads.js";
 
-let groq; // se crea en la primera petición
+let groq;
 const router = Router();
 
-// vite.config.js monta este router en /api, así que la ruta final es POST /api/chat
 router.post("/chat", async (req, res) => {
     const payload = buildChatPayload(req.body?.messages);
     if (!payload) {

@@ -47,7 +47,7 @@ export function renderChat(params = {}) {
 
           <form class="composer" id="composer">
             <input id="input" type="text" placeholder="Escribe a Picard…" aria-label="Mensaje para Picard"
-              maxlength="4000" autocomplete="off" required>
+              maxlength="1500" autocomplete="off" required>
             <button class="btn" type="submit">ENVIAR ↑</button>
           </form>
           <p class="disclaimer">La IA puede cometer errores. Esta es una experiencia ficticia creada por fans.</p>
